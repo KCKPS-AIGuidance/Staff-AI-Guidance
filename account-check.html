@@ -180,6 +180,7 @@ footer.disclose{margin-top:3rem;font-size:.85rem;color:var(--muted);border-top:1
 @media (max-width:820px){.rail{display:flex;align-items:center;gap:.5rem}.rail .steps{flex:1}.homebtn{margin:0;padding:.3rem .7rem;font-size:.85rem;flex:none}}
 .hubbtn{display:inline-block;text-decoration:none;margin-left:.4rem}
 @media (max-width:820px){.hubbtn{display:none}}
+.tbl-head{margin-top:2.5rem}
 </style>
 </head>
 <body>
@@ -225,13 +226,6 @@ footer.disclose{margin-top:3rem;font-size:.85rem;color:var(--muted);border-top:1
       <p class="kicker">Step 1 of 5</p>
       <h2 id="v-title"></h2>
       <p id="v-sub"></p>
-      <div class="tablewrap" role="region" aria-label="KCKPS approved AI tools table" tabindex="0">
-        <table>
-          <thead><tr><th>AI tool</th><th>Approval status</th><th>Access type</th><th>How to verify district access</th><th>Nonconfidential information</th><th>Student/staff PII or confidential information</th></tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <p class="shot-note">From the district’s <a href='https://drive.google.com/file/d/1XoGS0dDGbCUO2q0fjp5VEga1HyJ2xjt6/view?usp=drive_link' target='_blank' rel='noopener'>Approved AI Tools list</a>, updated 11/13/2026.</p>
       <div class="verify">
         <div class="panel lookfor"><h3>✓ What you should see</h3><div id="v-look"></div></div>
         <div class="panel flags"><h3 id="v-flagshead">✕ Signs you’re in the wrong account</h3><div id="v-wrongshot"></div><ul id="v-flags"></ul></div>
@@ -243,6 +237,14 @@ footer.disclose{margin-top:3rem;font-size:.85rem;color:var(--muted);border-top:1
         <button class="btn ghost" data-go="s-tool">Pick a different tool</button>
         <button class="btn" id="v-next" disabled>I’m in the right account</button>
       </div>
+      <h3 class="tbl-head">Your tool in the district’s Approved AI Tools table</h3>
+      <div class="tablewrap" role="region" aria-label="KCKPS approved AI tools table" tabindex="0">
+        <table>
+          <thead><tr><th>AI tool</th><th>Approval status</th><th>Access type</th><th>How to verify district access</th><th>Nonconfidential information</th><th>Student/staff PII or confidential information</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="shot-note">From the district’s <a href='https://drive.google.com/file/d/1XoGS0dDGbCUO2q0fjp5VEga1HyJ2xjt6/view?usp=drive_link' target='_blank' rel='noopener'>Approved AI Tools list</a>, updated 11/13/2026.</p>
     </section>
 
     <!-- STEP 1c: WRONG ACCOUNT -->
@@ -503,8 +505,8 @@ function renderVerify(){
   const t = SEL.tool;
   $("#v-title").textContent = t.other ? "This tool isn’t district-approved" : `Confirm you’re in the district ${t.name} account`;
   $("#v-sub").textContent = t.other
-    ? "You can still use it, but only for limited purposes and never with protected information. Here’s where it sits in the district table."
-    : "Here’s your row in the district’s Approved AI Tools table, followed by what to look for on your screen.";
+    ? "You can still use it, but only for limited purposes and never with protected information. Its row in the district’s table is at the bottom of this page."
+    : "Compare your screen with these pictures. Your tool’s row in the district’s Approved AI Tools table is at the bottom of this page.";
   $("#tbody").innerHTML = TOOLS.map(r=>`<tr class="${r.id===t.id?"pick":"dim"}"><td>${r.other?"Other generative AI tools":r.name+(r.sub&&!r.other?` (${r.sub})`:"")}</td><td>${r.status||"Approved"}</td><td>${r.access}</td><td>${r.verify}</td><td>${r.nonconf}</td><td>${r.pii}</td></tr>`).join("");
   const shots = t.shots || (t.shot ? [t.shot] : []);
   const fig = t.other ? "" : shots.length
